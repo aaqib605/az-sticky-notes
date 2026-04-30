@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { autoGrow, setNewOffset } from "../utils.js";
 import Trash from "../icons/Trash";
 
-export default function NoteCard({ note }) {
+export default function NoteCard({ note, isActive, onActivate }) {
   const [position, setPosition] = useState(JSON.parse(note.position));
 
   const textAreaRef = useRef(null);
@@ -15,6 +15,8 @@ export default function NoteCard({ note }) {
   const mouseStartPos = useRef({ x: 0, y: 0 });
 
   function mouseDown(e) {
+    onActivate(note.$id);
+
     mouseStartPos.current.x = e.clientX;
 
     mouseStartPos.current.y = e.clientY;
@@ -56,6 +58,7 @@ export default function NoteCard({ note }) {
         backgroundColor: colors.colorBody,
         left: `${position.x}px`,
         top: `${position.y}px`,
+        zIndex: isActive ? 2 : 1,
       }}
       ref={cardRef}
     >
@@ -74,6 +77,9 @@ export default function NoteCard({ note }) {
           ref={textAreaRef}
           onInput={() => {
             autoGrow(textAreaRef);
+          }}
+          onFocus={() => {
+            onActivate(note.$id);
           }}
         ></textarea>
       </div>
