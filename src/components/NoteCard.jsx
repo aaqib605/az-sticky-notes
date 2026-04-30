@@ -1,18 +1,34 @@
 import { useEffect, useRef, useState } from "react";
 
-import { autoGrow, setNewOffset } from "../utils.js";
 import Trash from "../icons/Trash";
+import { autoGrow, setNewOffset } from "../utils.js";
+import { updateNote } from "../appwrite/databases.js";
+import Spinner from "../icons/Spinner.jsx";
 
 export default function NoteCard({ note, isActive, onActivate }) {
   const [position, setPosition] = useState(JSON.parse(note.position));
+  const [saving, setSaving] = useState(false);
 
   const textAreaRef = useRef(null);
   const cardRef = useRef(null);
+  const keyUpTimer = useRef(null);
 
   const colors = JSON.parse(note.colors);
   const body = note.body;
 
   const mouseStartPos = useRef({ x: 0, y: 0 });
+
+  async function saveData(key, value) {
+    const payload = { [key]: JSON.stringify(value) };
+
+    try {
+      await updateNote(note.$id, payload);
+    } catch (error) {
+      console.error(error);
+    }
+
+    setSaving(false);
+  }
 
   function mouseDown(e) {
     onActivate(note.$id);
@@ -45,6 +61,22 @@ export default function NoteCard({ note, isActive, onActivate }) {
   function mouseUp() {
     document.removeEventListener("mousemove", mouseMove);
     document.removeEventListener("mouseup", mouseUp);
+
+    const newPosition = setNewOffset(cardRef.current);
+
+    saveData("position", newPosition);
+  }
+
+  async function handleKeyUp() {
+    setSaving(true);
+
+    if (keyUpTimer.current) {
+      clearTimeout(keyUpTimer.current);
+    }
+
+    keyUpTimer.current = setTimeout(() => {
+      saveData("body", textAreaRef.current.value);
+    }, 2000);
   }
 
   useEffect(() => {
@@ -68,6 +100,13 @@ export default function NoteCard({ note, isActive, onActivate }) {
         onMouseDown={mouseDown}
       >
         <Trash />
+
+        {saving && (
+          <div className="card-saving">
+            <Spinner color={colors.colorText} />
+            <span style={{ color: colors.colorText }}>Saving...</span>
+          </div>
+        )}
       </div>
 
       <div className="card-body">
@@ -81,6 +120,7 @@ export default function NoteCard({ note, isActive, onActivate }) {
           onFocus={() => {
             onActivate(note.$id);
           }}
+          onKeyUp={handleKeyUp}
         ></textarea>
       </div>
     </div>
