@@ -1,7 +1,12 @@
+import { useContext } from "react";
+
 import { deleteNote } from "../appwrite/databases";
 import Trash from "../icons/Trash";
+import { NoteContext } from "../context/note-context";
 
-export default function DeleteButton({ noteId, setNotes }) {
+export default function DeleteButton({ noteId }) {
+  const { setNotes } = useContext(NoteContext);
+
   async function handleDelete() {
     deleteNote(noteId);
 

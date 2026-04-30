@@ -1,15 +1,12 @@
-import { useEffect, useState } from "react";
+import { useContext, useState } from "react";
 
-import { listNotes } from "../appwrite/databases.js";
 import NoteCard from "../components/NoteCard";
+import { NoteContext } from "../context/note-context.js";
 
 export default function NotesPage() {
-  const [notes, setNotes] = useState([]);
-  const [activeNoteId, setActiveNoteId] = useState(null);
+  const { notes } = useContext(NoteContext);
 
-  useEffect(() => {
-    listNotes().then(setNotes).catch(console.error);
-  }, []);
+  const [activeNoteId, setActiveNoteId] = useState(null);
 
   return (
     <div>
@@ -19,7 +16,6 @@ export default function NotesPage() {
           key={note.$id}
           isActive={note.$id === activeNoteId}
           onActivate={setActiveNoteId}
-          setNotes={setNotes}
         />
       ))}
     </div>

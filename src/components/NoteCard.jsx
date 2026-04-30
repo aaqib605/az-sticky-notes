@@ -5,7 +5,7 @@ import { updateNote } from "../appwrite/databases.js";
 import Spinner from "../icons/Spinner.jsx";
 import DeleteButton from "./DeleteButton.jsx";
 
-export default function NoteCard({ note, isActive, onActivate, setNotes }) {
+export default function NoteCard({ note, isActive, onActivate }) {
   const [position, setPosition] = useState(JSON.parse(note.position));
   const [saving, setSaving] = useState(false);
 
@@ -99,7 +99,7 @@ export default function NoteCard({ note, isActive, onActivate, setNotes }) {
         style={{ backgroundColor: colors.colorHeader }}
         onMouseDown={mouseDown}
       >
-        <DeleteButton noteId={note.$id} setNotes={setNotes} />
+        <DeleteButton noteId={note.$id} />
 
         {saving && (
           <div className="card-saving">
