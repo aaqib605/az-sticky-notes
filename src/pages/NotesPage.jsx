@@ -19,6 +19,7 @@ export default function NotesPage() {
           key={note.$id}
           isActive={note.$id === activeNoteId}
           onActivate={setActiveNoteId}
+          setNotes={setNotes}
         />
       ))}
     </div>

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
-import Trash from "../icons/Trash";
 import { autoGrow, setNewOffset } from "../utils.js";
 import { updateNote } from "../appwrite/databases.js";
 import Spinner from "../icons/Spinner.jsx";
+import DeleteButton from "./DeleteButton.jsx";
 
-export default function NoteCard({ note, isActive, onActivate }) {
+export default function NoteCard({ note, isActive, onActivate, setNotes }) {
   const [position, setPosition] = useState(JSON.parse(note.position));
   const [saving, setSaving] = useState(false);
 
@@ -99,7 +99,7 @@ export default function NoteCard({ note, isActive, onActivate }) {
         style={{ backgroundColor: colors.colorHeader }}
         onMouseDown={mouseDown}
       >
-        <Trash />
+        <DeleteButton noteId={note.$id} setNotes={setNotes} />
 
         {saving && (
           <div className="card-saving">
