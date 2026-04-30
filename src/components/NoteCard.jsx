@@ -10,7 +10,7 @@ export default function NoteCard({ note, isActive, onActivate }) {
   const cardRef = useRef(null);
 
   const colors = JSON.parse(note.colors);
-  const body = JSON.parse(note.body);
+  const body = note.body;
 
   const mouseStartPos = useRef({ x: 0, y: 0 });
 

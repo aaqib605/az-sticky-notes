@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { fakeData as notes } from "../assets/fakeData.js";
+import { listNotes } from "../appwrite/databases.js";
 import NoteCard from "../components/NoteCard";
 
 export default function NotesPage() {
+  const [notes, setNotes] = useState([]);
   const [activeNoteId, setActiveNoteId] = useState(null);
+
+  useEffect(() => {
+    listNotes().then(setNotes).catch(console.error);
+  }, []);
 
   return (
     <div>
