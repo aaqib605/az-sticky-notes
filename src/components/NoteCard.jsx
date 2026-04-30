@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import { setNewOffset } from "../utils.js";
+import { autoGrow, setNewOffset } from "../utils.js";
 import Trash from "../icons/Trash";
 
 export default function NoteCard({ note }) {
@@ -13,13 +13,6 @@ export default function NoteCard({ note }) {
   const body = JSON.parse(note.body);
 
   const mouseStartPos = useRef({ x: 0, y: 0 });
-
-  function autoGrow(textAreaRef) {
-    const { current } = textAreaRef;
-
-    current.style.height = "auto";
-    current.style.height = current.scrollHeight + "px";
-  }
 
   function mouseDown(e) {
     mouseStartPos.current.x = e.clientX;
