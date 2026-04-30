@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 
 import NoteCard from "../components/NoteCard";
 import { NoteContext } from "../context/note-context.js";
+import Controls from "../components/Controls.jsx";
 
 export default function NotesPage() {
   const { notes } = useContext(NoteContext);
@@ -18,6 +19,8 @@ export default function NotesPage() {
           onActivate={setActiveNoteId}
         />
       ))}
+
+      <Controls />
     </div>
   );
 }
