@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
+import { setNewOffset } from "../utils.js";
 import Trash from "../icons/Trash";
 
 export default function NoteCard({ note }) {
-  const [position, setPositon] = useState(JSON.parse(note.position));
+  const [position, setPosition] = useState(JSON.parse(note.position));
 
   const textAreaRef = useRef(null);
   const cardRef = useRef(null);
@@ -41,11 +42,9 @@ export default function NoteCard({ note }) {
 
     mouseStartPos.current.y = e.clientY;
 
-    setPositon({
-      x: cardRef.current.offsetLeft - mouseMoveDir.x,
+    const newPosition = setNewOffset(cardRef.current, mouseMoveDir);
 
-      y: cardRef.current.offsetTop - mouseMoveDir.y,
-    });
+    setPosition(newPosition);
   }
 
   function mouseUp() {
